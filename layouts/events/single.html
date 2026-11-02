@@ -26,14 +26,15 @@
     {{ if .Params.images }}
     <div class="col-12 pt-4 pt-md-10">
       <h2 class="mb-2 text-uppercase">Galerie</h2>
-      <div class="work-gallery">
+      <div class="work-gallery" data-gallery>
         {{ range .Params.images }}
           {{ $res := $.Resources.Get . }}
           {{ if $res }}
             {{ $img := $res.Fill "1200x800 webp q82" }}
-            <div class="work-image item">
+            {{ $large := $res.Fit "2400x1600 webp q85" }}
+            <a class="work-image item" href="{{ $large.RelPermalink }}" data-gallery-item>
               <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" alt="{{ $.Title }}" />
-            </div>
+            </a>
           {{ end }}
         {{ end }}
       </div>
@@ -41,4 +42,15 @@
     {{ end }}
   </div>
 </div>
+{{ end }}
+
+{{ define "footer_js" }}
+{{ if .Params.images }}
+{{ $gallery := resources.Get "js/pages/gallery.js" }}
+{{ if hugo.IsServer }}
+<script type="text/javascript" src="{{ $gallery.RelPermalink }}"></script>
+{{ else }}
+<script type="text/javascript" src="{{ ($gallery | minify | fingerprint).RelPermalink }}"></script>
+{{ end }}
+{{ end }}
 {{ end }}

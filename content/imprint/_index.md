@@ -3,7 +3,7 @@ title: "Impressum"
 date: 2023-06-03T11:28:23.654Z
 ---
 
-<small>Dieses Impressum gilt für die Webseiten [rueger.events](https://rueger.events) und [hannesrueger.de](https://hannesrueger.de), für deren Unterseiten (Subdomains) und alle darauf gehosteten Inhalte und Dienste sowie für alle Social-Media-Profile von Hannes Rüger / Rüger Events - Software und Veranstaltungstechnik, die hierauf verweisen.</small>
+<small>Dieses Impressum gilt für die Webseiten [rueger.events](https://rueger.events), [hannesrueger.de](https://hannesrueger.de) und [tekkonaut.com](https://tekkonaut.com), für deren Unterseiten (Subdomains) und alle darauf gehosteten Inhalte und Dienste sowie für alle Social-Media-Profile von Hannes Rüger / Rüger Events - Software und Veranstaltungstechnik, die hierauf verweisen.</small>
 
 **Angaben gemäß § 5 TMG**
 

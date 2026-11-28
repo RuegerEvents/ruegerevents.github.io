@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import TagPills from '../../components/TagPills.astro';
+import CrewCredits from '../../components/CrewCredits.astro';
+import Gallery from '../../components/Gallery.astro';
+import { render } from 'astro:content';
+import { heroUrl } from '../../lib/images';
+import { excerpt, formatDate } from '../../lib/site';
+import { getEvents, type EventEntry } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getEvents()).map((event) => ({ params: { slug: event.id }, props: { event } }));
+}
+
+const { event } = Astro.props as { event: EventEntry };
+const { data } = event;
+const { Content } = await render(event);
+const hero = await heroUrl(data.heroBackground);
+---
+<Base title={data.title} description={excerpt(event.rendered?.html, 160)} bodyClass="page-work-single" image={hero}>
+  <Hero background={hero} heading={data.title} subheading={data.heroSubHeading} section="Referenzen" />
+  <div class="container pt-4 pt-md-10 pb-4 pb-md-10">
+    <div class="row justify-content-start">
+      <div class="col-12 col-md-8">
+        <div class="work work-single">
+          <p class="work-date">{data.eventDate ?? formatDate(data.date)}</p>
+          <TagPills tags={data.tags} />
+          <div class="content"><Content /></div>
+          <CrewCredits crew={data.crew} thanks={data.thanks} />
+        </div>
+      </div>
+      {data.images.length > 0 && (
+        <div class="col-12 pt-4 pt-md-10">
+          <h2 class="mb-2 text-uppercase">Galerie</h2>
+          <Gallery images={data.images} alt={data.title} />
+        </div>
+      )}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  background?: string;
+  heading?: string;
+  subheading?: string;
+  section?: string;
+}
+const { background, heading, subheading, section } = Astro.props;
+---
+<div id="hero" class="hero-image hero-image-setheight" style={background ? `background-image: url('${background}')` : undefined}>
+  <div class="container">
+    <div class="hero-text">
+      <span class="hero-section">{section}</span>
+      <h1>{heading}</h1>
+      <p>{subheading}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+---
+import MainMenu from './MainMenu.astro';
+---
+<div class="header header-absolute">
+  <div class="container">
+    <div class="logo">
+      <a href="/"><img height="29" width="217" alt="Rüger Events" src="/images/logo.svg" /></a>
+    </div>
+    <div class="logo-mobile">
+      <a href="/"><img height="36" width="36" alt="Rüger Events" src="/images/logo-mobile.svg" /></a>
+    </div>
+    <MainMenu id="main-menu" class="main-menu" />
+    <button id="toggle-main-menu-mobile" class="hamburger hamburger--slider" type="button" aria-label="Menü öffnen">
+      <span class="hamburger-box"><span class="hamburger-inner"></span></span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const trigger = document.querySelector('#toggle-main-menu-mobile');
+  const menu = document.querySelector('#main-menu-mobile');
+  trigger?.addEventListener('click', () => {
+    menu?.classList.toggle('open');
+    trigger.classList.toggle('is-active');
+    document.body.classList.toggle('lock-scroll');
+  });
+</script>

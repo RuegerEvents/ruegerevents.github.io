@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import { site } from '../lib/site';
+
+const page = (await getEntry('pages', 'contact'))!;
+const { Content } = await render(page);
+---
+<Base title={page.data.title} bodyClass="page-contact">
+  <div class="intro intro-small">
+    <div class="container">
+      <div class="row">
+        <div class="col-12"><h1>{page.data.title}</h1></div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-8">
+        <Content />
+        <ul>
+          <li><strong>Email: </strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Base>

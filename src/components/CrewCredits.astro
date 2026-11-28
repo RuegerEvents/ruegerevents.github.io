@@ -1,0 +1,49 @@
+---
+import InstagramIcon from './InstagramIcon.astro';
+
+type Person = { name: string; instagram?: string };
+interface Props {
+  crew: { role: string; members: Person[] }[];
+  thanks: Person[];
+}
+const { crew, thanks } = Astro.props;
+---
+{crew.length > 0 && (
+  <div class="crew-credits">
+    <h2 class="mb-2 text-uppercase">Crew</h2>
+    <ul>
+      {crew.map((group) => (
+        <li>
+          <span class="crew-role">{group.role}:</span>{' '}
+          {group.members.map((m, i) => (
+            <Fragment>
+              {i > 0 && ' & '}
+              {m.instagram ? (
+                <a href={`https://www.instagram.com/${m.instagram}/`} target="_blank" rel="noopener"><InstagramIcon />{m.name}</a>
+              ) : (
+                m.name
+              )}
+            </Fragment>
+          ))}
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+{thanks.length > 0 && (
+  <div class="crew-thanks">
+    <p>
+      Vielen Dank an{' '}
+      {thanks.map((m, i) => (
+        <Fragment>
+          {i > 0 && ', '}
+          {m.instagram ? (
+            <a href={`https://www.instagram.com/${m.instagram}/`} target="_blank" rel="noopener"><InstagramIcon />{m.name}</a>
+          ) : (
+            m.name
+          )}
+        </Fragment>
+      ))}
+    </p>
+  </div>
+)}

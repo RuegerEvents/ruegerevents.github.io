@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+
+interface Props {
+  /** Entry id in the `pages` collection. */
+  id: string;
+}
+const page = (await getEntry('pages', Astro.props.id))!;
+const { Content } = await render(page);
+---
+<Base title={page.data.title}>
+  <div class="container pt-10 pb-6">
+    <div class="row">
+      <div class="col-12">
+        <h1 class="title-1 black">{page.data.title}</h1>
+        <Content />
+      </div>
+    </div>
+  </div>
+</Base>

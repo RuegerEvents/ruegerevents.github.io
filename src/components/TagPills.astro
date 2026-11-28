@@ -1,0 +1,13 @@
+---
+import { tagSlug } from '../lib/site';
+
+interface Props {
+  tags: string[];
+}
+const { tags } = Astro.props;
+---
+{tags.length > 0 && (
+  <div class="tag-pills">
+    {tags.map((tag) => <a class="tag-pill" href={`/tags/${tagSlug(tag)}/`}>{tag}</a>)}
+  </div>
+)}

@@ -1,0 +1,46 @@
+---
+import '../styles/legacy/style.scss';
+import Header from '../components/Header.astro';
+import MainMenu from '../components/MainMenu.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  /** Page title; the site title is appended. Leave empty on the home page. */
+  title?: string;
+  description?: string;
+  bodyClass?: string;
+  /** Absolute or root-relative URL of the Open Graph image. */
+  image?: string;
+}
+const { title, description = site.description, bodyClass = '', image } = Astro.props;
+const fullTitle = title ? `${title} - ${site.title}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:title" content={title ?? site.title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:description" content={description} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <link rel="icon" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+  </head>
+  <body class:list={['page', bodyClass]}>
+    <MainMenu id="main-menu-mobile" class="main-menu-mobile" />
+    <div id="wrapper" class="wrapper">
+      <Header />
+      <slot />
+    </div>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import EventSummary from './EventSummary.astro';
+import type { EventEntry } from '../lib/content';
+
+interface Props {
+  events: EventEntry[];
+}
+const { events } = Astro.props;
+---
+<div class="row work-grid" data-work-filter-target>
+  {events.map((event) => (
+    <div class="col-12 col-md-6 mb-2" data-work-card data-tags={event.data.tags.join(',')}>
+      <EventSummary event={event} />
+    </div>
+  ))}
+</div>

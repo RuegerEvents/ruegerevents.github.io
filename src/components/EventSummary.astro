@@ -1,0 +1,27 @@
+---
+import TagPills from './TagPills.astro';
+import { fill } from '../lib/images';
+import { excerpt, formatDate } from '../lib/site';
+import type { EventEntry } from '../lib/content';
+
+interface Props {
+  event: EventEntry;
+}
+const { event } = Astro.props;
+const { data } = event;
+const href = `/events/${event.id}/`;
+const thumb = await fill(data.thumbnail, 800, 533, 80);
+---
+<div class="work work-summary">
+  {thumb && (
+    <div class="work-image">
+      <a href={href}><img src={thumb.src} width="800" height="533" loading="lazy" alt={data.title} /></a>
+    </div>
+  )}
+  <div class="work-content">
+    <h2 class="work-title"><a href={href}>{data.title}</a></h2>
+    <p class="work-date">{data.eventDate ?? formatDate(data.date)}</p>
+    <TagPills tags={data.tags} />
+    {excerpt(event.rendered?.html)}
+  </div>
+</div>

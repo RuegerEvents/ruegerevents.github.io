@@ -1,0 +1,23 @@
+---
+import { excerpt } from '../lib/site';
+import type { SoftwareEntry } from '../lib/content';
+
+interface Props {
+  item: SoftwareEntry;
+}
+const { item } = Astro.props;
+const { data } = item;
+const href = `/software/${item.id}/`;
+---
+<div class="work work-summary">
+  {data.logo && (
+    <div class="work-image work-image-contain">
+      <a href={href}><img src={data.logo.src} width={data.logo.width} height={data.logo.height} loading="lazy" alt={data.title} /></a>
+    </div>
+  )}
+  <div class="work-content">
+    <h2 class="work-title"><a href={href}>{data.title}</a></h2>
+    {data.category && <p class="work-date">{data.category}</p>}
+    {excerpt(item.rendered?.html)}
+  </div>
+</div>

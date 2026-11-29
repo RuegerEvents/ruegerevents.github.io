@@ -1,0 +1,34 @@
+---
+import { fill } from '../lib/images';
+import { projectHref, type ProjectEntry } from '../lib/content';
+
+interface Props {
+  project: ProjectEntry;
+  /** Show the group (Eigenes Projekt, Kundenprojekt …); off where the section heading already says it. */
+  showGroup?: boolean;
+}
+const { project, showGroup = false } = Astro.props;
+const { data } = project;
+const href = projectHref(project);
+const external = href && !href.startsWith('/');
+const photo = data.image ? await fill(data.image, 800, 533, 80) : undefined;
+const groupLabel = { own: 'Eigenes Projekt', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
+---
+<div class="work work-summary">
+  {photo ? (
+    <div class="work-image">
+      <a href={href}><img src={photo.src} width="800" height="533" loading="lazy" alt={data.title} /></a>
+    </div>
+  ) : data.logo && (
+    <div class="work-image work-image-contain">
+      <a href={href}><img src={data.logo.src} width={data.logo.width} height={data.logo.height} loading="lazy" alt={data.title} /></a>
+    </div>
+  )}
+  <div class="work-content">
+    <h2 class="work-title">
+      <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{data.title}</a>
+    </h2>
+    {showGroup && <p class="work-date">{groupLabel}</p>}
+    {data.summary}
+  </div>
+</div>

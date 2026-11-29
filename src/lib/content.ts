@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { tagSlug } from './site';
 
 export type EventEntry = CollectionEntry<'events'>;
-export type SoftwareEntry = CollectionEntry<'software'>;
+export type ProjectEntry = CollectionEntry<'projects'>;
 
 const published = <T extends { data: { draft: boolean } }>(e: T) => !e.data.draft;
 
@@ -12,10 +12,26 @@ export async function getEvents(): Promise<EventEntry[]> {
   return events.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-/** Published software entries by weight. */
-export async function getSoftware(): Promise<SoftwareEntry[]> {
-  const items = (await getCollection('software')).filter(published);
-  return items.sort((a, b) => a.data.weight - b.data.weight || a.data.date.getTime() - b.data.date.getTime());
+/** Published projects by weight, then title. */
+export async function getProjects(): Promise<ProjectEntry[]> {
+  const items = (await getCollection('projects')).filter(published);
+  return items.sort((a, b) => a.data.weight - b.data.weight || a.data.title.localeCompare(b.data.title, 'de'));
+}
+
+/** Whether a project has its own page (it has body text). */
+export function hasPage(project: ProjectEntry): boolean {
+  return Boolean(project.body?.trim());
+}
+
+/** Where a project card links to: its own page, else its link, else its repository. */
+export function projectHref(project: ProjectEntry): string | undefined {
+  if (hasPage(project)) return `/projekte/${project.id}/`;
+  return project.data.link ?? (project.data.repo ? `https://github.com/${project.data.repo}` : undefined);
+}
+
+/** Projects that list the given event under `events`. */
+export async function getProjectsForEvent(eventId: string): Promise<ProjectEntry[]> {
+  return (await getProjects()).filter((p) => p.data.events.some((e) => e.id === eventId));
 }
 
 export type Tag = { slug: string; title: string; count: number };

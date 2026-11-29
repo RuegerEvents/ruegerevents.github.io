@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import EventGrid from '../../components/EventGrid.astro';
+import { getEntries, render } from 'astro:content';
+import { fitInside } from '../../lib/images';
+import { excerpt } from '../../lib/site';
+import { getProjects, hasPage, type ProjectEntry } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getProjects()).filter(hasPage).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: ProjectEntry };
+const { data } = project;
+const { Content } = await render(project);
+const photo = data.image ? await fitInside(data.image, 1600, 1200, 82) : undefined;
+const events = (await getEntries(data.events)).filter((e) => !e.data.draft).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const groupLabel = { own: 'Eigenes Projekt', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
+const repoUrl = data.repo ? `https://github.com/${data.repo}` : undefined;
+---
+<Base title={data.title} description={excerpt(project.rendered?.html, 160)} bodyClass="page-work-single" image={photo?.src}>
+  <Hero heading={data.title} subheading={data.summary} section="Projekte" />
+  <div class="container pt-4 pt-md-10 pb-4 pb-md-10">
+    <div class="row justify-content-start">
+      {data.logo && (
+        <div class="col-12 col-md-4 d-flex align-items-start justify-content-center">
+          <img src={data.logo.src} width={data.logo.width} height={data.logo.height} alt={data.title} class="img-fluid" style="max-width: 60%;" />
+        </div>
+      )}
+      <div class="col-12 col-md-8">
+        <div class="work work-single">
+          <p class="work-date">{groupLabel}</p>
+          <div class="content"><Content /></div>
+          <div class="project-links">
+            {data.link && <a class="button" href={data.link} target="_blank" rel="noopener">{data.linkLabel ?? 'Ansehen'}</a>}
+            {repoUrl && repoUrl !== data.link && <a class="button" href={repoUrl} target="_blank" rel="noopener">Code auf GitHub</a>}
+          </div>
+        </div>
+      </div>
+      {photo && (
+        <div class="col-12 pt-4 pt-md-8">
+          <img class="project-photo" src={photo.src} width={photo.attributes.width} height={photo.attributes.height} alt={data.title} loading="lazy" />
+        </div>
+      )}
+    </div>
+  </div>
+  {events.length > 0 && (
+    <div class="container pb-6 pb-md-10">
+      <h2 class="mb-2 text-uppercase">Im Einsatz</h2>
+      <EventGrid events={events} />
+    </div>
+  )}
+</Base>
+
+<style>
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .project-photo {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+  }
+</style>

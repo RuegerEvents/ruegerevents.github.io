@@ -1,0 +1,12 @@
+---
+title: "OnPoint"
+group: "own"
+weight: 4
+summary: "Follow-Spot Positionstracking"
+logo: "logo.png"
+link: "https://github.com/hrueger/onpoint"
+linkLabel: "Auf GitHub ansehen"
+repo: "hrueger/onpoint"
+---
+
+OnPoint ist ein von uns entwickeltes Tool zur Positionsverfolgung von Follow-Spots bei Live-Veranstaltungen.

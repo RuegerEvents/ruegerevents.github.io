@@ -8,7 +8,7 @@ export const site = {
 
 export const mainMenu = [
   { name: 'Veranstaltungstechnik', url: '/events/' },
-  { name: 'Softwareentwicklung', url: '/software/' },
+  { name: 'Projekte', url: '/projekte/' },
   { name: 'Produktentwicklung', url: '/products/' },
   { name: 'Partner', url: '/partners/' },
 ];

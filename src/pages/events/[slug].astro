@@ -7,7 +7,8 @@ import Gallery from '../../components/Gallery.astro';
 import { render } from 'astro:content';
 import { heroUrl } from '../../lib/images';
 import { excerpt, formatDate } from '../../lib/site';
-import { getEvents, type EventEntry } from '../../lib/content';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getEvents, getProjectsForEvent, type EventEntry } from '../../lib/content';
 
 export async function getStaticPaths() {
   return (await getEvents()).map((event) => ({ params: { slug: event.id }, props: { event } }));
@@ -17,6 +18,7 @@ const { event } = Astro.props as { event: EventEntry };
 const { data } = event;
 const { Content } = await render(event);
 const hero = await heroUrl(data.heroBackground);
+const projects = await getProjectsForEvent(event.id);
 ---
 <Base title={data.title} description={excerpt(event.rendered?.html, 160)} bodyClass="page-work-single" image={hero}>
   <Hero background={hero} heading={data.title} subheading={data.heroSubHeading} section="Referenzen" />
@@ -30,6 +32,14 @@ const hero = await heroUrl(data.heroBackground);
           <CrewCredits crew={data.crew} thanks={data.thanks} />
         </div>
       </div>
+      {projects.length > 0 && (
+        <div class="col-12 pt-4 pt-md-10">
+          <h2 class="mb-2 text-uppercase">Eigene Entwicklungen im Einsatz</h2>
+          <div class="row work-grid">
+            {projects.map((p) => <div class="col-12 col-md-6 mb-2"><ProjectCard project={p} showGroup /></div>)}
+          </div>
+        </div>
+      )}
       {data.images.length > 0 && (
         <div class="col-12 pt-4 pt-md-10">
           <h2 class="mb-2 text-uppercase">Galerie</h2>

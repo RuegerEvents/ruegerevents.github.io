@@ -1,0 +1,47 @@
+---
+import { projectHref, type ProjectEntry } from '../lib/content';
+
+interface Props {
+  projects: ProjectEntry[];
+}
+const { projects } = Astro.props;
+---
+<ul class="project-list">
+  {projects.map((p) => {
+    const href = projectHref(p);
+    return (
+      <li>
+        <a href={href} target="_blank" rel="noopener">{p.data.title}</a>
+        {p.data.years && <span class="project-years">{p.data.years}</span>}
+        <span class="project-summary">{p.data.summary}</span>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .project-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .project-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  .project-list a {
+    font-weight: 600;
+  }
+  .project-years {
+    color: #6c757d;
+    font-size: 0.875rem;
+  }
+  .project-summary {
+    flex-basis: 100%;
+    color: #555;
+  }
+</style>

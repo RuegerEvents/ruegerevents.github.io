@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getEntry, render } from 'astro:content';
+import { getProjects, hasPage } from '../../lib/content';
+
+const page = (await getEntry('pages', 'projects'))!;
+const { Content } = await render(page);
+const projects = await getProjects();
+const own = projects.filter((p) => p.data.group === 'own');
+const client = projects.filter((p) => p.data.group === 'client');
+const contributions = projects.filter((p) => p.data.group === 'contribution');
+const featuredContributions = contributions.filter(hasPage);
+const otherContributions = contributions.filter((p) => !hasPage(p));
+const archive = projects.filter((p) => p.data.group === 'archive').sort((a, b) => (b.data.years ?? '').localeCompare(a.data.years ?? ''));
+---
+<Base title={page.data.title} bodyClass="page-work-list">
+  <Hero heading={page.data.heroHeading} subheading={page.data.heroSubHeading} />
+  <div class="container pt-6 pt-md-10">
+    <div class="row">
+      <div class="col-12">
+        <div class="page-intro"><Content /></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container pt-6 pt-md-8" id="eigene">
+    <h2 class="mb-2 text-uppercase">Eigene Projekte</h2>
+    <div class="row work-grid">
+      {own.map((p) => <div class="col-12 col-md-6 mb-2"><ProjectCard project={p} /></div>)}
+    </div>
+  </div>
+
+  <div class="container pt-6 pt-md-8" id="kunden">
+    <h2 class="mb-2 text-uppercase">Kundenprojekte</h2>
+    <div class="row work-grid">
+      {client.map((p) => <div class="col-12 col-md-6 mb-2"><ProjectCard project={p} /></div>)}
+    </div>
+  </div>
+
+  <div class="container pt-6 pt-md-8" id="beitraege">
+    <h2 class="mb-2 text-uppercase">Open-Source-Beiträge</h2>
+    <div class="row work-grid">
+      {featuredContributions.map((p) => <div class="col-12 col-md-6 mb-2"><ProjectCard project={p} /></div>)}
+    </div>
+    <p class="mt-2">Außerdem haben wir zu diesen Projekten beigetragen:</p>
+    <ProjectList projects={otherContributions} />
+  </div>
+
+  <div class="container pt-6 pt-md-8 pb-6 pb-md-10" id="archiv">
+    <details class="project-archive">
+      <summary><h2 class="mb-0 text-uppercase">Archiv</h2></summary>
+      <p class="mt-2">Ältere Projekte, die nicht mehr weiterentwickelt werden. Der Code bleibt auf GitHub verfügbar.</p>
+      <ProjectList projects={archive} />
+    </details>
+  </div>
+</Base>
+
+<style>
+  .project-archive summary {
+    cursor: pointer;
+    list-style: revert;
+  }
+  .project-archive summary h2 {
+    display: inline;
+  }
+</style>

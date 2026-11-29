@@ -17,7 +17,7 @@ const { data } = project;
 const { Content } = await render(project);
 const photo = data.image ? await fitInside(data.image, 1600, 1200, 82) : undefined;
 const events = (await getEntries(data.events)).filter((e) => !e.data.draft).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const groupLabel = { own: 'Eigenes Projekt', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
+const groupLabel = { own: 'Eigenentwicklung', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
 const repoUrl = data.repo ? `https://github.com/${data.repo}` : undefined;
 ---
 <Base title={data.title} description={data.summary} image={photo?.src}>
@@ -48,10 +48,7 @@ const repoUrl = data.repo ? `https://github.com/${data.repo}` : undefined;
     <section class="section section-soft">
       <div class="container">
         <div class="section-head">
-          <div>
-            <span class="eyebrow">Referenzen</span>
-            <h2>Im Einsatz</h2>
-          </div>
+          <h2>Im Einsatz</h2>
         </div>
         <EventGrid events={events} />
       </div>

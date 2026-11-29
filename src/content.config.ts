@@ -86,19 +86,6 @@ const services = defineCollection({
   schema: tile,
 });
 
-const partners = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/partners' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      weight: z.number().default(0),
-      draft: z.boolean().default(false),
-      image: image(),
-      background: image().optional(),
-      button: z.string().optional(),
-      buttonLink: z.string().optional(),
-    }),
-});
 
 /** Stand-alone pages: imprint, privacy, contact, and the intro texts of section pages. */
 const pages = defineCollection({
@@ -112,4 +99,4 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { events, projects, home, services, partners, pages };
+export const collections = { events, projects, home, services, pages };

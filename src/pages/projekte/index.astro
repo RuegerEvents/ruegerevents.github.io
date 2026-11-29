@@ -11,8 +11,6 @@ const page = (await getEntry('pages', 'projects'))!;
 const { Content } = await render(page);
 const projects = await getProjects();
 const own = projects.filter((p) => p.data.group === 'own');
-const ownWithImage = own.filter((p) => p.data.image || p.data.logo);
-const ownTools = own.filter((p) => !p.data.image && !p.data.logo);
 const client = projects.filter((p) => p.data.group === 'client');
 const contributions = projects.filter((p) => p.data.group === 'contribution');
 const featuredContributions = contributions.filter(hasPage);
@@ -30,7 +28,7 @@ for (const p of own) {
   <Hero heading={page.data.heroHeading} subheading={page.data.heroSubHeading} section="Software & Hardware">
     <div class="intro"><Content /></div>
     <nav class="jump" aria-label="Abschnitte">
-      <a class="pill" href="#eigene">Eigene Projekte</a>
+      <a class="pill" href="#eigene">Eigenentwicklungen</a>
       <a class="pill" href="#kunden">Kundenprojekte</a>
       <a class="pill" href="#beitraege">Open Source</a>
       <a class="pill" href="#archiv">Archiv</a>
@@ -40,14 +38,11 @@ for (const p of own) {
   <section class="section" id="eigene">
     <div class="container">
       <div class="section-head">
-        <h2>Eigene Projekte</h2>
+        <h2>Eigenentwicklungen</h2>
         <p>Werkzeuge, die wir für unsere Veranstaltungen bauen und selbst einsetzen.</p>
       </div>
       <div class="grid">
-        {ownWithImage.map((p) => <ProjectCard project={p} />)}
-      </div>
-      <div class="grid tools">
-        {ownTools.map((p) => <ProjectCard project={p} compact />)}
+        {own.map((p) => <ProjectCard project={p} />)}
       </div>
     </div>
   </section>
@@ -102,9 +97,6 @@ for (const p of own) {
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 8px;
-  }
-  .tools {
-    margin-top: clamp(16px, 2.5vw, 28px);
   }
   .list-heading {
     margin-top: 48px;

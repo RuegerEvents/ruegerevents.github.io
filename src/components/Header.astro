@@ -5,7 +5,7 @@ const isActive = (url: string) => current === url || (url !== '/' && current.sta
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="/" aria-label="Rüger Events, zur Startseite">Rüger<span> Events</span></a>
+    <a class="wordmark" href="/" aria-label="Rüger Events, zur Startseite">Rüger Events</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="visually-hidden">Menü</span>
       <span class="menu-icon" aria-hidden="true"></span>
@@ -37,9 +37,7 @@ const isActive = (url: string) => current === url || (url !== '/' && current.sta
     position: sticky;
     top: 0;
     z-index: 100;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: saturate(1.4) blur(14px);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
   }
   .header-inner {
@@ -54,9 +52,6 @@ const isActive = (url: string) => current === url || (url !== '/' && current.sta
     letter-spacing: -0.02em;
     color: var(--accent-text);
     text-decoration: none;
-  }
-  .wordmark span {
-    font-weight: 500;
   }
   .site-nav ul {
     display: flex;

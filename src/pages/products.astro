@@ -7,6 +7,10 @@ import { getProjects } from '../lib/content';
 const hardware = (await getProjects()).filter((p) => p.data.tags.includes('Hardware'));
 ---
 <TextPage id="products">
+  <p class="buttons cta">
+    <a class="button" href="https://tekkonaut.com" target="_blank" rel="noopener">Zu Tekkonaut ↗</a>
+    <a class="button button-ghost" href="/contact/">Kontakt</a>
+  </p>
   {hardware.length > 0 && (
     <div class="examples">
       <h2>Beispiele</h2>
@@ -16,7 +20,6 @@ const hardware = (await getProjects()).filter((p) => p.data.tags.includes('Hardw
       <p class="more"><a href="/projekte/">Alle Projekte ansehen →</a></p>
     </div>
   )}
-  <p class="buttons cta"><a class="button" href="/contact/">Projekt anfragen</a></p>
 </TextPage>
 
 <style>
@@ -27,6 +30,6 @@ const hardware = (await getProjects()).filter((p) => p.data.tags.includes('Hardw
     margin-top: 20px;
   }
   .cta {
-    margin-top: 40px;
+    margin-top: 28px;
   }
 </style>

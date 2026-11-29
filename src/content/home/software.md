@@ -1,6 +1,6 @@
 ---
 title: "Softwareentwicklung"
-weight: 2
+weight: 3
 background: "../../assets/images/coding-1853305_1280.jpg"
 button: "Mehr"
 theme: " light"

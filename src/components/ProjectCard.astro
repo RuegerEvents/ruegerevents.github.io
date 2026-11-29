@@ -14,13 +14,18 @@ const { data } = project;
 const href = projectHref(project);
 const external = href && !href.startsWith('/');
 const photo = !compact && data.image ? await fill(data.image, 800, 533, 80) : undefined;
-const groupLabel = { own: 'Eigenes Projekt', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
+const groupLabel = { own: 'Eigenentwicklung', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
 ---
 <article class:list={['card', { 'is-compact': compact }]}>
   {photo ? (
     <div class="card-media"><img src={photo.src} width="800" height="533" loading="lazy" decoding="async" alt="" /></div>
   ) : !compact && data.logo ? (
     <div class="card-media is-logo"><img src={data.logo.src} width={data.logo.width} height={data.logo.height} loading="lazy" alt="" /></div>
+  ) : !compact ? (
+    <div class="card-media is-cover" aria-hidden="true">
+      <span class="cover-title">{data.title}</span>
+      {data.tags.length > 0 && <span class="cover-tags">{data.tags.join(' · ')}</span>}
+    </div>
   ) : null}
   <div class="card-body">
     {showGroup && <p class="card-meta">{groupLabel}</p>}
@@ -34,6 +39,33 @@ const groupLabel = { own: 'Eigenes Projekt', client: 'Kundenprojekt', contributi
 <style>
   .card {
     height: 100%;
+  }
+  /* Stand-in picture for projects without screenshot or logo. */
+  .is-cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 22px 24px;
+    color: #fff;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(135deg, #0c6862 0%, #09524e 55%, #06322f 100%);
+  }
+  .cover-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .cover-tags {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #bfe6df;
   }
   .is-compact .card-body {
     padding: 18px 20px;

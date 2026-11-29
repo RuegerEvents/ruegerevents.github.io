@@ -1,6 +1,6 @@
 ---
 title: "Produktentwicklung"
-date: 2024-10-07T16:40:03.256Z
+heroSubHeading: "Hardware, Firmware und Geräte für Medien- und Veranstaltungstechnik"
 ---
 
-Nach Absprache können wir für Sie individuelle Produkte für die Medientechnikbranche entwickeln. Wir haben bereits Erfahrung in der Hard- und Softwareentwicklung für Steuerpulte gesammelt. Sprechen Sie uns an, wir freuen uns auf Ihre Anfrage.
+Wir haben Erfahrung in der Hard- und Softwareentwicklung für Steuerpulte, Netzwerk-I/O und Show-Control gesammelt. Neue Produkte für die Medientechnikbranche entwickeln wir künftig mit unserem Schwesterunternehmen **Tekkonaut** – von der Idee über Elektronik und Firmware bis zum fertigen Gerät.

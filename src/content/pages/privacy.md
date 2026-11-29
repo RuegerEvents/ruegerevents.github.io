@@ -79,8 +79,7 @@ Hannes Rüger
 Eschenallee 20  
 87463 Probstried
 
-Telefon: \[Telefonnummer der verantwortlichen Stelle\]  
-E-Mail: \[E-Mail-Adresse der verantwortlichen Stelle\]
+E-Mail: [kontakt@rueger.events](mailto:kontakt@rueger.events)
 
 Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten (z. B. Namen, E-Mail- Adressen o. Ä.) entscheidet.
 

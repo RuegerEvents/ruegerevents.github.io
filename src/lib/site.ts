@@ -3,14 +3,13 @@ export const site = {
   description: 'Rüger Events ist Ihr Partner für Veranstaltungstechnik, Planung, Organisation und mehr.',
   url: 'https://rueger.events',
   businessName: 'Rüger Events - Software und Veranstaltungstechnik',
-  email: 'hannes@rueger.events',
+  email: 'kontakt@rueger.events',
 };
 
 export const mainMenu = [
   { name: 'Veranstaltungstechnik', url: '/events/' },
   { name: 'Projekte', url: '/projekte/' },
   { name: 'Produktentwicklung', url: '/products/' },
-  { name: 'Partner', url: '/partners/' },
 ];
 
 /** Sister brands, linked from the home page and the footer. */

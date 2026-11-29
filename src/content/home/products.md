@@ -1,10 +1,10 @@
 ---
 title: "Produktentwicklung"
-weight: 3
+weight: 2
 background: "../../assets/images/pcb.jpg"
 button: "Mehr"
 theme: " light"
-buttonLink: "products/"
+buttonLink: "https://tekkonaut.com"
 ---
 
-Auch in der Produktentwicklung sind wir Ihr Ansprechpartner. Wir entwickeln individuelle Lösungen für Ihre Anforderungen. Ob Hardware, Software oder die Kombination aus beidem, können wir Ihnen helfen.
+Hardware, Firmware und Geräte für Medien- und Veranstaltungstechnik entwickeln wir mit unserem Schwesterunternehmen Tekkonaut.

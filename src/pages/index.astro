@@ -37,10 +37,7 @@ const brandLogos: Record<string, { src: string }> = { tekkonaut: tekkonautLogo, 
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <div>
-          <span class="eyebrow">Leistungen</span>
-          <h2>Was wir machen</h2>
-        </div>
+        <h2>Leistungen</h2>
       </div>
       <div class="grid grid-4">
         {services.map(({ data, Content, photo }) => {
@@ -65,10 +62,7 @@ const brandLogos: Record<string, { src: string }> = { tekkonaut: tekkonautLogo, 
   <section class="section section-soft">
     <div class="container">
       <div class="section-head">
-        <div>
-          <span class="eyebrow">Referenzen</span>
-          <h2>Zuletzt auf der Bühne</h2>
-        </div>
+        <h2>Referenzen</h2>
         <a class="button button-ghost" href="/events/">Alle Referenzen</a>
       </div>
       <div class="grid">
@@ -80,10 +74,7 @@ const brandLogos: Record<string, { src: string }> = { tekkonaut: tekkonautLogo, 
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <div>
-          <span class="eyebrow">Eigene Entwicklungen</span>
-          <h2>Werkzeuge, die wir selbst bauen</h2>
-        </div>
+        <h2>Eigenentwicklungen</h2>
         <a class="button button-ghost" href="/projekte/">Alle Projekte</a>
       </div>
       <div class="grid">
@@ -95,15 +86,12 @@ const brandLogos: Record<string, { src: string }> = { tekkonaut: tekkonautLogo, 
   <section class="section section-soft">
     <div class="container">
       <div class="section-head">
-        <div>
-          <span class="eyebrow">Mehr von uns</span>
-          <h2>Schwesterunternehmen</h2>
-        </div>
+        <h2>Schwesterunternehmen</h2>
       </div>
       <div class="grid grid-2">
         {brands.map((b) => (
           <article class="card brand">
-            <div class="brand-logo"><img src={brandLogos[b.id].src} alt="" height="56" /></div>
+            <div class="brand-logo"><img class:list={[{ 'is-wide': b.id === 'tekkonaut' }]} src={brandLogos[b.id].src} alt="" height="56" /></div>
             <div class="card-body">
               <h3 class="card-title"><a href={b.url} target="_blank" rel="noopener">{b.name}<span aria-hidden="true"> ↗</span></a></h3>
               <p class="card-text">{b.text}</p>
@@ -143,6 +131,20 @@ const brandLogos: Record<string, { src: string }> = { tekkonaut: tekkonautLogo, 
     z-index: -1;
     background: linear-gradient(180deg, rgba(5, 12, 11, 0.15) 0%, rgba(5, 12, 11, 0.8) 100%);
   }
+  @media (min-width: 900px) {
+    .home-hero .container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+    .home-hero .buttons {
+      justify-content: flex-end;
+    }
+    .home-hero::before {
+      background: linear-gradient(270deg, rgba(5, 12, 11, 0.8) 0%, rgba(5, 12, 11, 0.35) 55%, rgba(5, 12, 11, 0.1) 100%);
+    }
+  }
   .home-hero h1 {
     font-size: clamp(2.6rem, 7vw, 5rem);
     max-width: 12em;
@@ -176,14 +178,20 @@ const brandLogos: Record<string, { src: string }> = { tekkonaut: tekkonautLogo, 
   .brand-logo {
     display: flex;
     align-items: center;
-    height: 112px;
-    padding: 0 20px;
+    justify-content: center;
+    height: 140px;
+    padding: 0 32px;
     background: #fff;
     border-bottom: 1px solid var(--border);
   }
   .brand-logo img {
     height: 56px;
     width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .brand-logo img.is-wide {
+    height: 36px;
   }
   .contact-band {
     display: flex;

@@ -1,18 +1,19 @@
 ---
 interface Props {
+  /** Background image URL; without one the hero is a plain band. */
   background?: string;
   heading?: string;
   subheading?: string;
+  /** Small label above the heading, e.g. the section name. */
   section?: string;
 }
 const { background, heading, subheading, section } = Astro.props;
 ---
-<div id="hero" class="hero-image hero-image-setheight" style={background ? `background-image: url('${background}')` : undefined}>
+<header class:list={['page-hero', { 'is-plain': !background }]} style={background ? `background-image: url('${background}')` : undefined}>
   <div class="container">
-    <div class="hero-text">
-      <span class="hero-section">{section}</span>
-      <h1>{heading}</h1>
-      <p>{subheading}</p>
-    </div>
+    {section && <span class="eyebrow">{section}</span>}
+    <h1>{heading}</h1>
+    {subheading && <p class="subtitle">{subheading}</p>}
+    <slot />
   </div>
-</div>
+</header>

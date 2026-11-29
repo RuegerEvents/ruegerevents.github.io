@@ -5,15 +5,13 @@ import { getTags } from '../../lib/content';
 
 const tags = await getTags();
 ---
-<Base title="Themen" bodyClass="page-work-list">
+<Base title="Themen">
   <Hero heading="Themen" subheading="Referenzen nach Disziplin" section="Referenzen" />
-  <div class="container pb-6 pt-6 pb-md-10 pt-md-10">
-    <div class="row">
-      <div class="col-12">
-        <div class="tag-filter-bar">
-          {tags.map((t) => <a href={`/tags/${t.slug}/`} class="tag-pill">{t.title} <span class="tag-count">{t.count}</span></a>)}
-        </div>
-      </div>
+  <section class="section">
+    <div class="container">
+      <ul class="pills">
+        {tags.map((t) => <li><a href={`/tags/${t.slug}/`} class="pill">{t.title} <span class="count">{t.count}</span></a></li>)}
+      </ul>
     </div>
-  </div>
+  </section>
 </Base>

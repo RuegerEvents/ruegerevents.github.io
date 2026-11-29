@@ -8,15 +8,40 @@ interface Props {
 }
 const { images, alt } = Astro.props;
 const items = await Promise.all(
-  images.map(async (src) => ({ thumb: (await fill(src, 1200, 800, 82))!, large: (await fitInside(src, 2400, 1600, 85))! })),
+  images.map(async (src) => ({ thumb: (await fill(src, 900, 600, 80))!, large: (await fitInside(src, 2400, 1600, 85))! })),
 );
 ---
-<div class="work-gallery" data-gallery>
-  {items.map(({ thumb, large }) => (
-    <a class="work-image item" href={large.src} data-gallery-item>
-      <img src={thumb.src} width="1200" height="800" loading="lazy" alt={alt} />
+<div class="gallery" data-gallery>
+  {items.map(({ thumb, large }, i) => (
+    <a class="gallery-item" href={large.src} data-gallery-item>
+      <img src={thumb.src} width="900" height="600" loading="lazy" decoding="async" alt={`${alt}, Foto ${i + 1}`} />
     </a>
   ))}
 </div>
 
 <script src="../scripts/gallery.js"></script>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 12px;
+  }
+  .gallery-item {
+    display: block;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-soft);
+    aspect-ratio: 3 / 2;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.04);
+  }
+</style>

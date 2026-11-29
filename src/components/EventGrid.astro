@@ -1,5 +1,5 @@
 ---
-import EventSummary from './EventSummary.astro';
+import EventCard from './EventCard.astro';
 import type { EventEntry } from '../lib/content';
 
 interface Props {
@@ -7,10 +7,19 @@ interface Props {
 }
 const { events } = Astro.props;
 ---
-<div class="row work-grid" data-work-filter-target>
+<div class="grid" data-work-filter-target>
   {events.map((event) => (
-    <div class="col-12 col-md-6 mb-2" data-work-card data-tags={event.data.tags.join(',')}>
-      <EventSummary event={event} />
+    <div data-work-card data-tags={event.data.tags.join(',')}>
+      <EventCard event={event} />
     </div>
   ))}
 </div>
+
+<style>
+  [data-work-card] > :global(.card) {
+    height: 100%;
+  }
+  [data-work-card].is-hidden {
+    display: none;
+  }
+</style>

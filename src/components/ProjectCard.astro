@@ -6,29 +6,36 @@ interface Props {
   project: ProjectEntry;
   /** Show the group (Eigenes Projekt, Kundenprojekt …); off where the section heading already says it. */
   showGroup?: boolean;
+  /** Render without picture, for dense lists of small tools. */
+  compact?: boolean;
 }
-const { project, showGroup = false } = Astro.props;
+const { project, showGroup = false, compact = false } = Astro.props;
 const { data } = project;
 const href = projectHref(project);
 const external = href && !href.startsWith('/');
-const photo = data.image ? await fill(data.image, 800, 533, 80) : undefined;
+const photo = !compact && data.image ? await fill(data.image, 800, 533, 80) : undefined;
 const groupLabel = { own: 'Eigenes Projekt', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
 ---
-<div class="work work-summary">
+<article class:list={['card', { 'is-compact': compact }]}>
   {photo ? (
-    <div class="work-image">
-      <a href={href}><img src={photo.src} width="800" height="533" loading="lazy" alt={data.title} /></a>
-    </div>
-  ) : data.logo && (
-    <div class="work-image work-image-contain">
-      <a href={href}><img src={data.logo.src} width={data.logo.width} height={data.logo.height} loading="lazy" alt={data.title} /></a>
-    </div>
-  )}
-  <div class="work-content">
-    <h2 class="work-title">
-      <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{data.title}</a>
-    </h2>
-    {showGroup && <p class="work-date">{groupLabel}</p>}
-    {data.summary}
+    <div class="card-media"><img src={photo.src} width="800" height="533" loading="lazy" decoding="async" alt="" /></div>
+  ) : !compact && data.logo ? (
+    <div class="card-media is-logo"><img src={data.logo.src} width={data.logo.width} height={data.logo.height} loading="lazy" alt="" /></div>
+  ) : null}
+  <div class="card-body">
+    {showGroup && <p class="card-meta">{groupLabel}</p>}
+    <h3 class="card-title">
+      <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{data.title}{external && <span aria-hidden="true"> ↗</span>}</a>
+    </h3>
+    <p class="card-text">{data.summary}</p>
   </div>
-</div>
+</article>
+
+<style>
+  .card {
+    height: 100%;
+  }
+  .is-compact .card-body {
+    padding: 18px 20px;
+  }
+</style>

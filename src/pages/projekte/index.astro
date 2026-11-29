@@ -11,66 +11,135 @@ const page = (await getEntry('pages', 'projects'))!;
 const { Content } = await render(page);
 const projects = await getProjects();
 const own = projects.filter((p) => p.data.group === 'own');
+const ownWithImage = own.filter((p) => p.data.image || p.data.logo);
+const ownTools = own.filter((p) => !p.data.image && !p.data.logo);
 const client = projects.filter((p) => p.data.group === 'client');
 const contributions = projects.filter((p) => p.data.group === 'contribution');
 const featuredContributions = contributions.filter(hasPage);
 const otherContributions = contributions.filter((p) => !hasPage(p));
+const archive = projects.filter((p) => p.data.group === 'archive').sort((a, b) => (b.data.years ?? '').localeCompare(a.data.years ?? ''));
+
 // Own projects without a push for 18 months are probably archive material; say so in the build log.
 const staleBefore = Date.now() - 548 * 24 * 60 * 60 * 1000;
 for (const p of own) {
   const facts = await getRepoFacts(p.data.repo);
   if (facts && facts.pushedAt.getTime() < staleBefore) console.warn(`[projekte] ${p.id}: no push since ${facts.pushedAt.toISOString().slice(0, 10)}, move to the archive?`);
 }
-const archive = projects.filter((p) => p.data.group === 'archive').sort((a, b) => (b.data.years ?? '').localeCompare(a.data.years ?? ''));
 ---
-<Base title={page.data.title} bodyClass="page-work-list">
-  <Hero heading={page.data.heroHeading} subheading={page.data.heroSubHeading} />
-  <div class="container pt-6 pt-md-10">
-    <div class="row">
-      <div class="col-12">
-        <div class="page-intro"><Content /></div>
+<Base title={page.data.title} description={page.data.heroSubHeading}>
+  <Hero heading={page.data.heroHeading} subheading={page.data.heroSubHeading} section="Software & Hardware">
+    <div class="intro"><Content /></div>
+    <nav class="jump" aria-label="Abschnitte">
+      <a class="pill" href="#eigene">Eigene Projekte</a>
+      <a class="pill" href="#kunden">Kundenprojekte</a>
+      <a class="pill" href="#beitraege">Open Source</a>
+      <a class="pill" href="#archiv">Archiv</a>
+    </nav>
+  </Hero>
+
+  <section class="section" id="eigene">
+    <div class="container">
+      <div class="section-head">
+        <h2>Eigene Projekte</h2>
+        <p>Werkzeuge, die wir für unsere Veranstaltungen bauen und selbst einsetzen.</p>
+      </div>
+      <div class="grid">
+        {ownWithImage.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <div class="grid tools">
+        {ownTools.map((p) => <ProjectCard project={p} compact />)}
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="container pt-6 pt-md-8" id="eigene">
-    <h2 class="mb-2 text-uppercase">Eigene Projekte</h2>
-    <div class="row work-grid">
-      {own.map((p) => <div class="col-12 col-md-6 mb-2"><ProjectCard project={p} /></div>)}
+  <section class="section section-soft" id="kunden">
+    <div class="container">
+      <div class="section-head">
+        <h2>Kundenprojekte</h2>
+        <p>Software, die wir für und mit unseren Kunden entwickeln.</p>
+      </div>
+      <div class="grid">
+        {client.map((p) => <ProjectCard project={p} />)}
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="container pt-6 pt-md-8" id="kunden">
-    <h2 class="mb-2 text-uppercase">Kundenprojekte</h2>
-    <div class="row work-grid">
-      {client.map((p) => <div class="col-12 col-md-6 mb-2"><ProjectCard project={p} /></div>)}
+  <section class="section" id="beitraege">
+    <div class="container">
+      <div class="section-head">
+        <h2>Open-Source-Beiträge</h2>
+        <p>Projekte anderer, an denen wir mitarbeiten.</p>
+      </div>
+      <div class="grid grid-2">
+        {featuredContributions.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <h3 class="list-heading">Weitere Beiträge</h3>
+      <ProjectList projects={otherContributions} />
     </div>
-  </div>
+  </section>
 
-  <div class="container pt-6 pt-md-8" id="beitraege">
-    <h2 class="mb-2 text-uppercase">Open-Source-Beiträge</h2>
-    <div class="row work-grid">
-      {featuredContributions.map((p) => <div class="col-12 col-md-6 mb-2"><ProjectCard project={p} /></div>)}
+  <section class="section section-soft" id="archiv">
+    <div class="container">
+      <details>
+        <summary>
+          <h2>Archiv</h2>
+          <span>{archive.length} ältere Projekte, die nicht mehr weiterentwickelt werden. Der Code bleibt auf GitHub verfügbar.</span>
+        </summary>
+        <div class="archive-list"><ProjectList projects={archive} /></div>
+      </details>
     </div>
-    <p class="mt-2">Außerdem haben wir zu diesen Projekten beigetragen:</p>
-    <ProjectList projects={otherContributions} />
-  </div>
-
-  <div class="container pt-6 pt-md-8 pb-6 pb-md-10" id="archiv">
-    <details class="project-archive">
-      <summary><h2 class="mb-0 text-uppercase">Archiv</h2></summary>
-      <p class="mt-2">Ältere Projekte, die nicht mehr weiterentwickelt werden. Der Code bleibt auf GitHub verfügbar.</p>
-      <ProjectList projects={archive} />
-    </details>
-  </div>
+  </section>
 </Base>
 
 <style>
-  .project-archive summary {
-    cursor: pointer;
-    list-style: revert;
+  .intro {
+    max-width: 44rem;
+    margin-top: 20px;
+    color: var(--muted);
   }
-  .project-archive summary h2 {
-    display: inline;
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .tools {
+    margin-top: clamp(16px, 2.5vw, 28px);
+  }
+  .list-heading {
+    margin-top: 48px;
+  }
+  details summary {
+    cursor: pointer;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+  details summary h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  details summary h2::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-4px);
+    transition: transform 0.2s ease;
+  }
+  details[open] summary h2::after {
+    transform: rotate(225deg) translateY(-2px);
+  }
+  details summary span {
+    color: var(--muted);
+  }
+  .archive-list {
+    margin-top: 24px;
   }
 </style>

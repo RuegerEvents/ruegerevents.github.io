@@ -13,6 +13,24 @@ export const mainMenu = [
   { name: 'Partner', url: '/partners/' },
 ];
 
+/** Sister brands, linked from the home page and the footer. */
+export const brands = [
+  {
+    id: 'dein-ticket-shop',
+    name: 'Dein-Ticket.Shop',
+    url: 'https://about.dein-ticket.shop',
+    text: 'Ticketing für Veranstaltungen aller Art: Vorverkauf, Abendkasse und Einlass, konform mit KassenSichV und DSFinV-K.',
+    cta: 'Zu Dein-Ticket.Shop',
+  },
+  {
+    id: 'tekkonaut',
+    name: 'Tekkonaut',
+    url: 'https://tekkonaut.com',
+    text: 'Hardware und Software für Medien, Broadcast, Audio, Video und Licht – die Technik hinter der Show.',
+    cta: 'Zu Tekkonaut',
+  },
+];
+
 export const social = [
   { name: 'GitHub', link: 'https://github.com/RuegerEvents', image: '/social/github.svg' },
   { name: 'Email', link: `mailto:${site.email}`, image: '/social/email.svg' },

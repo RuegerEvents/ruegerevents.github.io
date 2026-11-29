@@ -1,7 +1,6 @@
 ---
-import '../styles/legacy/style.scss';
+import '../styles/global.css';
 import Header from '../components/Header.astro';
-import MainMenu from '../components/MainMenu.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../lib/site';
 
@@ -9,12 +8,11 @@ interface Props {
   /** Page title; the site title is appended. Leave empty on the home page. */
   title?: string;
   description?: string;
-  bodyClass?: string;
   /** Absolute or root-relative URL of the Open Graph image. */
   image?: string;
 }
-const { title, description = site.description, bodyClass = '', image } = Astro.props;
-const fullTitle = title ? `${title} - ${site.title}` : site.title;
+const { title, description = site.description, image } = Astro.props;
+const fullTitle = title ? `${title} – Rüger Events` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 ---
@@ -26,21 +24,42 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1110" media="(prefers-color-scheme: dark)" />
+    <meta property="og:site_name" content="Rüger Events" />
+    <meta property="og:locale" content="de_DE" />
     <meta property="og:title" content={title ?? site.title} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:description" content={description} />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <link rel="icon" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <slot name="head" />
   </head>
-  <body class:list={['page', bodyClass]}>
-    <MainMenu id="main-menu-mobile" class="main-menu-mobile" />
-    <div id="wrapper" class="wrapper">
-      <Header />
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <Header />
+    <main id="main">
       <slot />
-    </div>
+    </main>
     <Footer />
   </body>
 </html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 200;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: var(--radius-sm);
+  }
+  .skip-link:focus {
+    top: 12px;
+  }
+</style>

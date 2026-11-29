@@ -1,27 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
 import { getEntry, render } from 'astro:content';
-import { site } from '../lib/site';
+import { site, social } from '../lib/site';
 
 const page = (await getEntry('pages', 'contact'))!;
 const { Content } = await render(page);
+const github = social.find((s) => s.name === 'GitHub');
 ---
-<Base title={page.data.title} bodyClass="page-contact">
-  <div class="intro intro-small">
+<Base title={page.data.title} description="Kontakt zu Rüger Events: Anfragen zu Veranstaltungstechnik, Software und Produktentwicklung.">
+  <Hero heading={page.data.title} subheading="Anfragen zu Veranstaltungstechnik, Software und Produktentwicklung">
+    <div class="lead-text"><Content /></div>
+  </Hero>
+  <section class="section">
     <div class="container">
-      <div class="row">
-        <div class="col-12"><h1>{page.data.title}</h1></div>
+      <div class="grid grid-2">
+        <a class="card contact-card" href={`mailto:${site.email}`}>
+          <div class="card-body">
+            <span class="eyebrow">E-Mail</span>
+            <span class="value">{site.email}</span>
+            <span class="card-text">Am schnellsten erreichen Sie uns per Mail. Erzählen Sie uns gern schon Datum, Ort und Art der Veranstaltung.</span>
+          </div>
+        </a>
+        {github && (
+          <a class="card contact-card" href={github.link} target="_blank" rel="noopener">
+            <div class="card-body">
+              <span class="eyebrow">GitHub</span>
+              <span class="value">github.com/RuegerEvents</span>
+              <span class="card-text">Unsere Open-Source-Projekte, Issues und Releases.</span>
+            </div>
+          </a>
+        )}
       </div>
     </div>
-  </div>
-  <div class="container">
-    <div class="row">
-      <div class="col-12 col-md-8">
-        <Content />
-        <ul>
-          <li><strong>Email: </strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  </section>
 </Base>
+
+<style>
+  .lead-text {
+    margin-top: 16px;
+    color: var(--muted);
+  }
+  .contact-card {
+    text-decoration: none;
+    color: var(--text);
+  }
+  .value {
+    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+    font-weight: 700;
+    color: var(--accent-text);
+    word-break: break-word;
+  }
+</style>

@@ -1,4 +1,32 @@
 ---
 import TextPage from '../components/TextPage.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../lib/content';
+
+// Hardware we build ourselves, as examples.
+const hardware = (await getProjects()).filter((p) => p.data.tags.includes('Hardware'));
 ---
-<TextPage id="products" />
+<TextPage id="products">
+  {hardware.length > 0 && (
+    <div class="examples">
+      <h2>Beispiele</h2>
+      <div class="grid">
+        {hardware.map((p) => <ProjectCard project={p} showGroup />)}
+      </div>
+      <p class="more"><a href="/projekte/">Alle Projekte ansehen →</a></p>
+    </div>
+  )}
+  <p class="buttons cta"><a class="button" href="/contact/">Projekt anfragen</a></p>
+</TextPage>
+
+<style>
+  .examples {
+    margin-top: 48px;
+  }
+  .more {
+    margin-top: 20px;
+  }
+  .cta {
+    margin-top: 40px;
+  }
+</style>

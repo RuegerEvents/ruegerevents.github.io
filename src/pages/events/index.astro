@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import EventGrid from '../../components/EventGrid.astro';
 import { getCollection, getEntry, render } from 'astro:content';
-import { backgroundUrl, heroUrl } from '../../lib/images';
+import { fill, heroUrl } from '../../lib/images';
 import { getEvents, getTags } from '../../lib/content';
 import { href } from '../../lib/site';
 
@@ -11,63 +11,88 @@ const page = (await getEntry('pages', 'events'))!;
 const services = await Promise.all(
   (await getCollection('services'))
     .sort((a, b) => a.data.weight - b.data.weight)
-    .map(async (s) => ({ ...s, Content: (await render(s)).Content, background: await backgroundUrl(s.data.background, 1200) })),
+    .map(async (s) => ({ ...s, Content: (await render(s)).Content, photo: await fill(s.data.background, 800, 533, 78) })),
 );
-const cards = services.slice(0, 3);
-const strips = services.slice(3);
+const cards = services.filter((s) => s.photo);
+const notes = services.filter((s) => !s.photo);
 const events = await getEvents();
 const tags = await getTags();
 const hero = await heroUrl(page.data.heroBackground);
 ---
-<Base title={page.data.title} bodyClass="page-pages-events" image={hero}>
-  <Hero background={hero} heading={page.data.heroHeading} subheading={page.data.heroSubHeading} />
+<Base title={page.data.title} description={page.data.heroSubHeading} image={hero}>
+  <Hero background={hero} heading={page.data.heroHeading} subheading={page.data.heroSubHeading} section="Leistungen" />
 
-  <div class="container pt-8 pb-6 pt-md-10 pb-md-6">
-    <div class="row">
-      {cards.map(({ data, Content, background }) => (
-        <div class="col-12 col-md-4 mb-4">
-          <div class="feature">
-            {background && <div class="feature-photo"><img src={background} loading="lazy" alt={data.title} /></div>}
-            <h3 class="feature-title text-primary">{data.title}</h3>
-            <div class="feature-content"><Content /></div>
-            {data.button && <a class="button" href={href(data.buttonLink)}>{data.button}</a>}
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <div class="container pb-6 pb-md-10">
-    <div class="row">
-      <div class="col-12">
-        <div class="tag-filter-bar" data-tag-filter-bar>
-          <a href="/events/" class="tag-pill is-active" data-tag-filter="">Alle</a>
-          {tags.map((t) => (
-            <a href={`/tags/${t.slug}/`} class="tag-pill" data-tag-filter={t.title}>{t.title} <span class="tag-count">{t.count}</span></a>
-          ))}
-        </div>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-4">
+        {cards.map(({ data, Content, photo }) => {
+          const link = href(data.buttonLink);
+          return (
+            <article class="card service">
+              <div class="card-media">{photo && <img src={photo.src} width="800" height="533" loading="lazy" alt="" />}</div>
+              <div class="card-body">
+                <h3 class="card-title">{link ? <a href={link} target="_blank" rel="noopener">{data.title}<span aria-hidden="true"> ↗</span></a> : data.title}</h3>
+                <div class="card-text"><Content /></div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
-    <EventGrid events={events} />
-  </div>
+  </section>
 
-  {strips.map(({ data, Content, background }, i) => {
-    const light = data.theme?.trim() === 'light';
-    const image = [data.backgroundGradient && `linear-gradient(90deg, ${data.backgroundGradient})`, background && `url('${background}')`].filter(Boolean).join(', ');
-    return (
-      <div class:list={['strip bg-cover bg-position-top', { 'text-light': light }]} style={image ? `background-image: ${image};` : undefined}>
-        <div class="container pt-17 pb-17">
-          <div class="row" style={data.backgroundBlur ? `backdrop-filter: blur(${data.backgroundBlur}); -webkit-backdrop-filter: blur(${data.backgroundBlur});` : undefined}>
-            <div class:list={['col-12 col-md-6', { 'offset-md-6': i % 2 === 1 }]}>
-              <h2 class:list={[light ? 'text-light' : 'text-primary', 'text-capitalize']}>{data.title}</h2>
-              <Content />
-              {data.button && <a class="button" href={href(data.buttonLink)}>{data.button}</a>}
-            </div>
-          </div>
+  <section class="section section-soft" id="referenzen">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Referenzen</span>
+          <h2>Eine Auswahl unserer Veranstaltungen</h2>
         </div>
       </div>
-    );
-  })}
+      <div class="pills filter" data-tag-filter-bar>
+        <a href="/events/#referenzen" class="pill is-active" data-tag-filter="">Alle <span class="count">{events.length}</span></a>
+        {tags.map((t) => (
+          <a href={`/tags/${t.slug}/`} class="pill" data-tag-filter={t.title}>{t.title} <span class="count">{t.count}</span></a>
+        ))}
+      </div>
+      <EventGrid events={events} />
+    </div>
+  </section>
+
+  {notes.map(({ data, Content }) => (
+    <section class="section">
+      <div class="container contact-band">
+        <div>
+          <h2>{data.title}</h2>
+          <div class="lead"><Content /></div>
+        </div>
+        {data.button && <a class="button" href={href(data.buttonLink)}>{data.button}</a>}
+      </div>
+    </section>
+  ))}
 </Base>
 
 <script src="../../scripts/work-filter.js"></script>
+
+<style>
+  .filter {
+    margin-bottom: 28px;
+  }
+  .service .card-text :global(p) {
+    margin: 0;
+  }
+  .service .card-text :global(a) {
+    position: relative;
+    z-index: 1;
+  }
+  .contact-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .contact-band .lead :global(p) {
+    margin: 0;
+  }
+</style>

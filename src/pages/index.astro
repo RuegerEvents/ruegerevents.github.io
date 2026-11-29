@@ -1,80 +1,201 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
-import { backgroundUrl } from '../lib/images';
-import { href } from '../lib/site';
+import EventCard from '../components/EventCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { fill, heroUrl } from '../lib/images';
+import { brands, href, site } from '../lib/site';
+import { getEvents, getProjects } from '../lib/content';
+import tekkonautLogo from '../assets/brands/tekkonaut.svg';
+import dtsLogo from '../assets/brands/dein-ticket-shop.png';
 
-const tiles = await Promise.all(
+const eventsPage = (await getEntry('pages', 'events'))!;
+const hero = await heroUrl(eventsPage.data.heroBackground);
+
+const services = await Promise.all(
   (await getCollection('home'))
     .sort((a, b) => a.data.weight - b.data.weight)
-    .map(async (t) => ({ ...t, Content: (await render(t)).Content, background: await backgroundUrl(t.data.background) })),
+    .map(async (s) => ({ ...s, Content: (await render(s)).Content, photo: await fill(s.data.background, 800, 533, 78) })),
 );
+const events = (await getEvents()).slice(0, 3);
+const projects = (await getProjects()).filter((p) => p.data.group === 'own').slice(0, 3);
+const brandLogos: Record<string, { src: string }> = { tekkonaut: tekkonautLogo, 'dein-ticket-shop': dtsLogo };
 ---
-<Base bodyClass="page-home">
-  <div class="row row-cols-1 row-cols-md-2 mt-header h-100 mh flex-grow flex-fill-1">
-    {tiles.map(({ data, Content, background }) => {
-      const light = data.theme?.trim() === 'light';
-      return (
-        <div
-          class:list={['flex-fill h-50 p-0', background ? 'bg-cover bg-position-center' : 'strip-primary-gradient', { 'text-light': light }]}
-          style={background ? `background-image: url('${background}');` : undefined}
-        >
-          <div class="container landing-quarter d-flex justify-content-center align-items-center">
-            <div class="row text-center content">
-              <div class="d-flex flex-column">
-                <h1 class:list={[light ? 'text-light' : 'text-primary', 'text-capitalize']}>{data.title}</h1>
-                <div class="show-on-hover">
-                  <div class={light ? 'text-light' : 'text-primary'}><Content /></div>
-                  {data.button && <div><a class="button" href={href(data.buttonLink)}>{data.button}</a></div>}
-                </div>
-              </div>
-            </div>
-          </div>
+<Base image={hero}>
+  <section class="home-hero" style={hero ? `background-image: url('${hero}')` : undefined}>
+    <div class="container">
+      <span class="eyebrow">Rüger Events</span>
+      <h1>Mehr als nur Veranstaltungs&shy;technik</h1>
+      <p class="subtitle">Licht, Ton und Video für Ihre Veranstaltung – und die Software und Hardware, mit der wir sie steuern.</p>
+      <div class="buttons">
+        <a class="button button-light" href="/events/">Referenzen ansehen</a>
+        <a class="button button-outline-light" href="/contact/">Anfrage stellen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Leistungen</span>
+          <h2>Was wir machen</h2>
         </div>
-      );
-    })}
-  </div>
+      </div>
+      <div class="grid grid-4">
+        {services.map(({ data, Content, photo }) => {
+          const link = href(data.buttonLink);
+          const external = link?.startsWith('http');
+          return (
+            <article class="card service">
+              <div class="card-media">{photo && <img src={photo.src} width="800" height="533" loading="lazy" alt="" />}</div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href={link} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{data.title}</a>
+                </h3>
+                <div class="card-text"><Content /></div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Referenzen</span>
+          <h2>Zuletzt auf der Bühne</h2>
+        </div>
+        <a class="button button-ghost" href="/events/">Alle Referenzen</a>
+      </div>
+      <div class="grid">
+        {events.map((event) => <EventCard event={event} text={false} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Eigene Entwicklungen</span>
+          <h2>Werkzeuge, die wir selbst bauen</h2>
+        </div>
+        <a class="button button-ghost" href="/projekte/">Alle Projekte</a>
+      </div>
+      <div class="grid">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Mehr von uns</span>
+          <h2>Schwesterunternehmen</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        {brands.map((b) => (
+          <article class="card brand">
+            <div class="brand-logo"><img src={brandLogos[b.id].src} alt="" height="56" /></div>
+            <div class="card-body">
+              <h3 class="card-title"><a href={b.url} target="_blank" rel="noopener">{b.name}<span aria-hidden="true"> ↗</span></a></h3>
+              <p class="card-text">{b.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-band">
+      <div>
+        <h2>Planen Sie eine Veranstaltung?</h2>
+        <p class="lead">Erzählen Sie uns davon – wir melden uns mit einem individuellen Angebot.</p>
+      </div>
+      <a class="button" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </section>
 </Base>
 
-<style lang="scss" is:global>
-  .landing-quarter {
-    height: 100%;
-    width: 100%;
+<style>
+  .home-hero {
     position: relative;
-    transform: translateZ(0);
-    will-change: backdrop-filter;
-    transition: backdrop-filter 0.5s, -webkit-backdrop-filter 0.5s;
-    --blur: 3px;
-    -webkit-backdrop-filter: blur(var(--blur));
-    backdrop-filter: blur(var(--blur));
-
-    .content {
-      margin-top: 4rem;
-      transition: margin 0.5s;
-      max-width: 70%;
-    }
-    h1 { font-weight: 900; }
-    .show-on-hover {
-      transition: opacity 0.5s;
-      opacity: 0;
-    }
-    &:hover,
-    &:active {
-      --blur: 15px;
-      .content { margin: 0; }
-      .show-on-hover { opacity: 1; }
-    }
+    display: flex;
+    align-items: end;
+    min-height: min(88vh, 760px);
+    padding: 96px 0 clamp(48px, 9vw, 112px);
+    color: #fff;
+    background: #0e1f1d center / cover no-repeat;
+    isolation: isolate;
   }
-  .mt-header { margin-top: 60px; }
-  html:has(body.page-home),
-  body.page-home {
-    height: 100%;
-    overflow-x: hidden;
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(5, 12, 11, 0.15) 0%, rgba(5, 12, 11, 0.8) 100%);
   }
-  .mh {
-    min-height: calc(100vh - 60px);
-    overflow-x: hidden;
+  .home-hero h1 {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    max-width: 12em;
+    margin: 0;
   }
-  .text-light p,
-  .text-light p a { color: #fff; }
+  .home-hero .eyebrow {
+    color: #bfe6df;
+  }
+  .subtitle {
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    max-width: 34em;
+    margin: 18px 0 32px;
+    opacity: 0.92;
+  }
+  :global(.button-outline-light) {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+  :global(.button-outline-light:hover) {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+  .service .card-text :global(p) {
+    margin: 0;
+  }
+  .service .card-text :global(a) {
+    position: relative;
+    z-index: 1;
+  }
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    height: 112px;
+    padding: 0 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-logo img {
+    height: 56px;
+    width: auto;
+  }
+  .contact-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .contact-band h2 {
+    margin-bottom: 8px;
+  }
+  .contact-band .lead {
+    margin: 0;
+  }
 </style>

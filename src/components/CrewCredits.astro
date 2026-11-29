@@ -9,41 +9,87 @@ interface Props {
 const { crew, thanks } = Astro.props;
 ---
 {crew.length > 0 && (
-  <div class="crew-credits">
-    <h2 class="mb-2 text-uppercase">Crew</h2>
-    <ul>
+  <section class="crew" aria-labelledby="crew-heading">
+    <h2 id="crew-heading">Crew</h2>
+    <dl>
       {crew.map((group) => (
-        <li>
-          <span class="crew-role">{group.role}:</span>{' '}
-          {group.members.map((m, i) => (
-            <Fragment>
-              {i > 0 && ' & '}
-              {m.instagram ? (
-                <a href={`https://www.instagram.com/${m.instagram}/`} target="_blank" rel="noopener"><InstagramIcon />{m.name}</a>
-              ) : (
-                m.name
-              )}
-            </Fragment>
-          ))}
-        </li>
+        <div>
+          <dt>{group.role}</dt>
+          <dd>
+            {group.members.map((m, i) => (
+              <Fragment>
+                {i > 0 && ' & '}
+                {m.instagram ? (
+                  <a href={`https://www.instagram.com/${m.instagram}/`} target="_blank" rel="noopener"><InstagramIcon />{m.name}</a>
+                ) : (
+                  m.name
+                )}
+              </Fragment>
+            ))}
+          </dd>
+        </div>
       ))}
-    </ul>
-  </div>
+    </dl>
+  </section>
 )}
 {thanks.length > 0 && (
-  <div class="crew-thanks">
-    <p>
-      Vielen Dank an{' '}
-      {thanks.map((m, i) => (
-        <Fragment>
-          {i > 0 && ', '}
-          {m.instagram ? (
-            <a href={`https://www.instagram.com/${m.instagram}/`} target="_blank" rel="noopener"><InstagramIcon />{m.name}</a>
-          ) : (
-            m.name
-          )}
-        </Fragment>
-      ))}
-    </p>
-  </div>
+  <p class="thanks">
+    Vielen Dank an{' '}
+    {thanks.map((m, i) => (
+      <Fragment>
+        {i > 0 && ', '}
+        {m.instagram ? (
+          <a href={`https://www.instagram.com/${m.instagram}/`} target="_blank" rel="noopener"><InstagramIcon />{m.name}</a>
+        ) : (
+          m.name
+        )}
+      </Fragment>
+    ))}
+  </p>
 )}
+
+<style>
+  .crew {
+    margin-top: 40px;
+  }
+  h2 {
+    font-size: 1.25rem;
+  }
+  dl {
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(120px, 34%) 1fr;
+    gap: 4px 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+  }
+  a {
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a :global(.icon-instagram) {
+    width: 0.95em;
+    height: 0.95em;
+    margin-right: 0.3em;
+    vertical-align: -0.1em;
+  }
+  .thanks {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 520px) {
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

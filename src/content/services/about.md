@@ -1,7 +1,7 @@
 ---
 title: 'Warum wir?'
 weight: 5
-button: 'Über uns'
+button: 'Kontakt aufnehmen'
 buttonLink: '/contact/'
 ---
 

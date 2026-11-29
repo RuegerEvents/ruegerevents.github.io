@@ -20,52 +20,91 @@ const events = (await getEntries(data.events)).filter((e) => !e.data.draft).sort
 const groupLabel = { own: 'Eigenes Projekt', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
 const repoUrl = data.repo ? `https://github.com/${data.repo}` : undefined;
 ---
-<Base title={data.title} description={excerpt(project.rendered?.html, 160)} bodyClass="page-work-single" image={photo?.src}>
-  <Hero heading={data.title} subheading={data.summary} section="Projekte" />
-  <div class="container pt-4 pt-md-10 pb-4 pb-md-10">
-    <div class="row justify-content-start">
-      {data.logo && (
-        <div class="col-12 col-md-4 d-flex align-items-start justify-content-center">
-          <img src={data.logo.src} width={data.logo.width} height={data.logo.height} alt={data.title} class="img-fluid" style="max-width: 60%;" />
-        </div>
-      )}
-      <div class="col-12 col-md-8">
-        <div class="work work-single">
-          <p class="work-date">{groupLabel}</p>
-          <div class="content"><Content /></div>
-          <RepoFacts repo={data.repo} />
-          <div class="project-links">
-            {data.link && <a class="button" href={data.link} target="_blank" rel="noopener">{data.linkLabel ?? 'Ansehen'}</a>}
-            {repoUrl && repoUrl !== data.link && <a class="button" href={repoUrl} target="_blank" rel="noopener">Code auf GitHub</a>}
-          </div>
-        </div>
-      </div>
-      {photo && (
-        <div class="col-12 pt-4 pt-md-8">
-          <img class="project-photo" src={photo.src} width={photo.attributes.width} height={photo.attributes.height} alt={data.title} loading="lazy" />
-        </div>
-      )}
+<Base title={data.title} description={data.summary} image={photo?.src}>
+  <Hero heading={data.title} subheading={data.summary} section={groupLabel}>
+    <div class="buttons hero-buttons">
+      {data.link && <a class="button" href={data.link} target="_blank" rel="noopener">{data.linkLabel ?? 'Ansehen'}</a>}
+      {repoUrl && repoUrl !== data.link && <a class="button button-ghost" href={repoUrl} target="_blank" rel="noopener">Code auf GitHub</a>}
     </div>
-  </div>
-  {events.length > 0 && (
-    <div class="container pb-6 pb-md-10">
-      <h2 class="mb-2 text-uppercase">Im Einsatz</h2>
-      <EventGrid events={events} />
+    <RepoFacts repo={data.repo} />
+  </Hero>
+
+  {photo && (
+    <div class="container shot">
+      <img src={photo.src} width={photo.attributes.width} height={photo.attributes.height} alt={`${data.title}: Screenshot oder Foto`} />
     </div>
   )}
+
+  <section class="section">
+    <div class="container project-body">
+      <div class="prose"><Content /></div>
+      {data.logo && (
+        <aside class="logo"><img src={data.logo.src} width={data.logo.width} height={data.logo.height} alt="" /></aside>
+      )}
+    </div>
+  </section>
+
+  {events.length > 0 && (
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Referenzen</span>
+            <h2>Im Einsatz</h2>
+          </div>
+        </div>
+        <EventGrid events={events} />
+      </div>
+    </section>
+  )}
+
+  <div class="container back">
+    <a href="/projekte/">← Alle Projekte</a>
+  </div>
 </Base>
 
 <style>
-  .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
+  .hero-buttons {
+    margin-top: 24px;
   }
-  .project-photo {
+  .shot {
+    margin-top: clamp(24px, 4vw, 48px);
+  }
+  .shot img {
+    display: block;
     width: 100%;
     height: auto;
-    border-radius: 4px;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 48px;
+    align-items: start;
+  }
+  .logo {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  .logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 760px) {
+    .project-body {
+      grid-template-columns: 1fr;
+    }
+    .logo {
+      max-width: 200px;
+      grid-row: 1;
+    }
+  }
+  .back {
+    padding-bottom: 56px;
   }
 </style>

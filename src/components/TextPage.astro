@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
 import { getEntry, render } from 'astro:content';
 
 interface Props {
@@ -10,12 +11,11 @@ const page = (await getEntry('pages', Astro.props.id))!;
 const { Content } = await render(page);
 ---
 <Base title={page.data.title}>
-  <div class="container pt-10 pb-6">
-    <div class="row">
-      <div class="col-12">
-        <h1 class="title-1 black">{page.data.title}</h1>
-        <Content />
-      </div>
+  <Hero heading={page.data.heroHeading ?? page.data.title} subheading={page.data.heroSubHeading} />
+  <section class="section">
+    <div class="container">
+      <div class="prose"><Content /></div>
+      <slot />
     </div>
-  </div>
+  </section>
 </Base>

@@ -4,10 +4,10 @@ import Hero from '../../components/Hero.astro';
 import TagPills from '../../components/TagPills.astro';
 import CrewCredits from '../../components/CrewCredits.astro';
 import Gallery from '../../components/Gallery.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 import { render } from 'astro:content';
 import { heroUrl } from '../../lib/images';
 import { excerpt, formatDate } from '../../lib/site';
-import ProjectCard from '../../components/ProjectCard.astro';
 import { getEvents, getProjectsForEvent, type EventEntry } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -20,32 +20,58 @@ const { Content } = await render(event);
 const hero = await heroUrl(data.heroBackground);
 const projects = await getProjectsForEvent(event.id);
 ---
-<Base title={data.title} description={excerpt(event.rendered?.html, 160)} bodyClass="page-work-single" image={hero}>
-  <Hero background={hero} heading={data.title} subheading={data.heroSubHeading} section="Referenzen" />
-  <div class="container pt-4 pt-md-10 pb-4 pb-md-10">
-    <div class="row justify-content-start">
-      <div class="col-12 col-md-8">
-        <div class="work work-single">
-          <p class="work-date">{data.eventDate ?? formatDate(data.date)}</p>
-          <TagPills tags={data.tags} />
-          <div class="content"><Content /></div>
-          <CrewCredits crew={data.crew} thanks={data.thanks} />
-        </div>
+<Base title={data.title} description={excerpt(event.rendered?.html, 160)} image={hero}>
+  <Hero background={hero} heading={data.title} subheading={data.heroSubHeading} section={data.eventDate ?? formatDate(data.date)} />
+
+  <section class="section">
+    <div class="container event-layout">
+      <div class="prose">
+        <TagPills tags={data.tags} />
+        <div class="event-text"><Content /></div>
+        <CrewCredits crew={data.crew} thanks={data.thanks} />
       </div>
-      {projects.length > 0 && (
-        <div class="col-12 pt-4 pt-md-10">
-          <h2 class="mb-2 text-uppercase">Eigene Entwicklungen im Einsatz</h2>
-          <div class="row work-grid">
-            {projects.map((p) => <div class="col-12 col-md-6 mb-2"><ProjectCard project={p} showGroup /></div>)}
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Eigene Entwicklungen</span>
+            <h2>Im Einsatz bei diesem Event</h2>
           </div>
         </div>
-      )}
-      {data.images.length > 0 && (
-        <div class="col-12 pt-4 pt-md-10">
-          <h2 class="mb-2 text-uppercase">Galerie</h2>
-          <Gallery images={data.images} alt={data.title} />
+        <div class="grid">
+          {projects.map((p) => <ProjectCard project={p} />)}
         </div>
-      )}
-    </div>
+      </div>
+    </section>
+  )}
+
+  {data.images.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2>Galerie</h2>
+        <Gallery images={data.images} alt={data.title} />
+      </div>
+    </section>
+  )}
+
+  <div class="container back">
+    <a href="/events/#referenzen">← Alle Referenzen</a>
   </div>
 </Base>
+
+<style>
+  .event-text {
+    margin-top: 24px;
+  }
+  .event-text > :global(p:first-child) {
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+  .back {
+    padding-bottom: 56px;
+  }
+</style>

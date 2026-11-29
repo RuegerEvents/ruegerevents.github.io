@@ -7,16 +7,13 @@ interface Props {
 const { projects } = Astro.props;
 ---
 <ul class="project-list">
-  {projects.map((p) => {
-    const href = projectHref(p);
-    return (
-      <li>
-        <a href={href} target="_blank" rel="noopener">{p.data.title}</a>
-        {p.data.years && <span class="project-years">{p.data.years}</span>}
-        <span class="project-summary">{p.data.summary}</span>
-      </li>
-    );
-  })}
+  {projects.map((p) => (
+    <li>
+      <a href={projectHref(p)} target="_blank" rel="noopener">{p.data.title}<span aria-hidden="true"> ↗</span></a>
+      {p.data.years && <span class="years">{p.data.years}</span>}
+      <span class="summary">{p.data.summary}</span>
+    </li>
+  ))}
 </ul>
 
 <style>
@@ -24,24 +21,34 @@ const { projects } = Astro.props;
     list-style: none;
     padding: 0;
     margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 0 32px;
   }
-  .project-list li {
+  li {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.75rem;
+    gap: 0 10px;
     align-items: baseline;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid #e6e6e6;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
   }
-  .project-list a {
+  a {
     font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
   }
-  .project-years {
-    color: #6c757d;
-    font-size: 0.875rem;
+  a:hover {
+    color: var(--accent-text);
   }
-  .project-summary {
+  .years {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .summary {
     flex-basis: 100%;
-    color: #555;
+    color: var(--muted);
+    font-size: 0.95rem;
   }
 </style>

@@ -2,34 +2,55 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import { getCollection, getEntry, render } from 'astro:content';
-import { backgroundUrl } from '../lib/images';
 import { href } from '../lib/site';
 
 const page = (await getEntry('pages', 'partners'))!;
-const partners = (await getCollection('partners')).filter((p) => !p.data.draft).sort((a, b) => a.data.weight - b.data.weight);
-const strips = await Promise.all(
-  partners.map(async (p) => ({ ...p, Content: (await render(p)).Content, background: await backgroundUrl(p.data.background) })),
+const partners = await Promise.all(
+  (await getCollection('partners'))
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => a.data.weight - b.data.weight)
+    .map(async (p) => ({ ...p, Content: (await render(p)).Content })),
 );
 ---
-<Base title={page.data.title} bodyClass="page-pages-partnerslayout">
+<Base title={page.data.title} description={page.data.heroSubHeading}>
   <Hero heading={page.data.heroHeading} subheading={page.data.heroSubHeading} />
-  {strips.map(({ data, Content, background }, i) => {
-    const odd = i % 2 === 1;
-    return (
-      <div class="strip bg-cover bg-position-top bg-overlay" style={background ? `background-image: url('${background}')` : undefined}>
-        <div class="container pt-17 pb-17">
-          <div class:list={['row', { 'flex-row-reverse': odd }]}>
-            <div class:list={['col-12 col-md-6 d-flex align-items-center', odd ? 'justify-content-center' : 'justify-content-start']}>
-              <img src={data.image.src} alt={data.title} class="img-fluid" style="max-width: 75%; max-height: 175px;" />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {partners.map(({ data, Content }) => (
+          <article class="card partner">
+            <div class="partner-logo"><img src={data.image.src} width={data.image.width} height={data.image.height} alt={data.title} loading="lazy" /></div>
+            <div class="card-body">
+              <h2 class="card-title">{data.title}</h2>
+              <div class="card-text"><Content /></div>
+              {data.button && <p><a class="button button-ghost" href={href(data.buttonLink)} target="_blank" rel="noopener">{data.button} ↗</a></p>}
             </div>
-            <div class="col-12 col-md-6">
-              <h2 class="text-primary">{data.title}</h2>
-              <Content />
-              {data.button && <a class="button" href={href(data.buttonLink)}>{data.button}</a>}
-            </div>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
-    );
-  })}
+    </div>
+  </section>
 </Base>
+
+<style>
+  .partner:hover {
+    transform: none;
+  }
+  .partner-logo {
+    display: grid;
+    place-items: center;
+    height: 160px;
+    padding: 24px 40px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .partner-logo img {
+    max-height: 100px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .card-text :global(p) {
+    margin: 0 0 1em;
+  }
+</style>

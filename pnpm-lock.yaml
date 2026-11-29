@@ -11,13 +11,12 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.6
         version: 3.7.6
+      '@fontsource-variable/inter':
+        specifier: ^5.3.0
+        version: 5.3.0
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@26.6.11)(sass@1.108.2)(yaml@2.9.1)
-    devDependencies:
-      sass:
-        specifier: ^1.108.2
-        version: 1.108.2
 
 packages:
 
@@ -231,6 +230,9 @@ packages:
 
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
+
+  '@fontsource-variable/inter@5.3.0':
+    resolution: {integrity: sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1722,6 +1724,8 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
+  '@fontsource-variable/inter@5.3.0': {}
+
   '@img/colour@1.1.0':
     optional: true
 
@@ -2365,7 +2369,8 @@ snapshots:
 
   http-cache-semantics@4.3.0: {}
 
-  immutable@5.2.1: {}
+  immutable@5.2.1:
+    optional: true
 
   iron-webcrypto@1.2.1: {}
 
@@ -2622,6 +2627,7 @@ snapshots:
       source-map-js: 1.2.4
     optionalDependencies:
       '@parcel/watcher': 2.6.0
+    optional: true
 
   satteri@0.11.7:
     dependencies:

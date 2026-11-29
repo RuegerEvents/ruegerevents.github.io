@@ -15,12 +15,18 @@ export async function getStaticPaths() {
 
 const { tag, events } = Astro.props as { tag: Tag; events: EventEntry[] };
 ---
-<Base title={tag.title} bodyClass="page-work-list">
-  <Hero heading={tag.title} subheading="Referenzen" section="Referenzen" />
-  <div class="container pb-6 pt-6 pb-md-10 pt-md-10">
-    <div class="row">
-      <div class="col-12 mb-2"><a href="/events/" class="button">Alle Referenzen</a></div>
+<Base title={`${tag.title} – Referenzen`}>
+  <Hero heading={tag.title} subheading={`${events.length} ${events.length === 1 ? 'Veranstaltung' : 'Veranstaltungen'}`} section="Referenzen" />
+  <section class="section">
+    <div class="container">
+      <EventGrid events={events} />
+      <p class="back"><a href="/events/#referenzen">← Alle Referenzen</a></p>
     </div>
-    <EventGrid events={events} />
-  </div>
+  </section>
 </Base>
+
+<style>
+  .back {
+    margin-top: 40px;
+  }
+</style>

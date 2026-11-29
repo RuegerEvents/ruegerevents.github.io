@@ -1,14 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
 ---
 <Base title="Seite nicht gefunden">
-  <div class="container pt-9 pb-9 pt-md-13 pb-md-13">
-    <div class="row justify-content-center align-content-between">
-      <div class="col-9 text-center">
-        <h1 class="display-1 text-primary mb-4">Seite nicht gefunden</h1>
-      </div>
-      <div class="col-9 text-center mb-2"><a href="/" class="button">Zur Startseite</a></div>
-      <div class="col-9 text-center mb-2"><a href="/contact/" class="button">Kontakt</a></div>
+  <Hero heading="Seite nicht gefunden" subheading="Diese Seite gibt es nicht (mehr). Vielleicht hilft einer dieser Links weiter.">
+    <div class="buttons links">
+      <a class="button" href="/">Zur Startseite</a>
+      <a class="button button-ghost" href="/events/">Referenzen</a>
+      <a class="button button-ghost" href="/projekte/">Projekte</a>
+      <a class="button button-ghost" href="/contact/">Kontakt</a>
     </div>
-  </div>
+  </Hero>
 </Base>
+
+<style>
+  .links {
+    margin-top: 28px;
+  }
+</style>

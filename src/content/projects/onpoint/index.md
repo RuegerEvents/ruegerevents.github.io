@@ -7,6 +7,7 @@ logo: "logo.png"
 link: "https://github.com/hrueger/onpoint"
 linkLabel: "Auf GitHub ansehen"
 repo: "hrueger/onpoint"
+events: ["musical-rebecca", "tv-stupro-spitzengefuehl-hdm"]
 ---
 
 OnPoint ist ein von uns entwickeltes Tool zur Positionsverfolgung von Follow-Spots bei Live-Veranstaltungen.

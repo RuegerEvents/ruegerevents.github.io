@@ -1,0 +1,33 @@
+---
+import { getRepoFacts } from '../lib/github';
+import { formatDate } from '../lib/site';
+
+interface Props {
+  repo?: string;
+}
+const facts = await getRepoFacts(Astro.props.repo);
+---
+{facts && (
+  <ul class="repo-facts">
+    {facts.release && (
+      <li><a href={facts.release.url} target="_blank" rel="noopener">Version {facts.release.tag}</a> vom {formatDate(facts.release.publishedAt)}</li>
+    )}
+    <li>Zuletzt aktualisiert am {formatDate(facts.pushedAt)}</li>
+    {facts.license && <li>Lizenz: {facts.license}</li>}
+    {facts.stars > 0 && <li>★ {facts.stars}</li>}
+    {facts.archived && <li>Archiviert</li>}
+  </ul>
+)}
+
+<style>
+  .repo-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    font-size: 0.875rem;
+    color: #6c757d;
+  }
+</style>

@@ -5,6 +5,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import ProjectList from '../../components/ProjectList.astro';
 import { getEntry, render } from 'astro:content';
 import { getProjects, hasPage } from '../../lib/content';
+import { getRepoFacts } from '../../lib/github';
 
 const page = (await getEntry('pages', 'projects'))!;
 const { Content } = await render(page);
@@ -14,6 +15,12 @@ const client = projects.filter((p) => p.data.group === 'client');
 const contributions = projects.filter((p) => p.data.group === 'contribution');
 const featuredContributions = contributions.filter(hasPage);
 const otherContributions = contributions.filter((p) => !hasPage(p));
+// Own projects without a push for 18 months are probably archive material; say so in the build log.
+const staleBefore = Date.now() - 548 * 24 * 60 * 60 * 1000;
+for (const p of own) {
+  const facts = await getRepoFacts(p.data.repo);
+  if (facts && facts.pushedAt.getTime() < staleBefore) console.warn(`[projekte] ${p.id}: no push since ${facts.pushedAt.toISOString().slice(0, 10)}, move to the archive?`);
+}
 const archive = projects.filter((p) => p.data.group === 'archive').sort((a, b) => (b.data.years ?? '').localeCompare(a.data.years ?? ''));
 ---
 <Base title={page.data.title} bodyClass="page-work-list">

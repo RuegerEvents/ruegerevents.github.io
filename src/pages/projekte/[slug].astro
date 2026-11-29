@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import EventGrid from '../../components/EventGrid.astro';
+import RepoFacts from '../../components/RepoFacts.astro';
 import { getEntries, render } from 'astro:content';
 import { fitInside } from '../../lib/images';
 import { excerpt } from '../../lib/site';
@@ -32,6 +33,7 @@ const repoUrl = data.repo ? `https://github.com/${data.repo}` : undefined;
         <div class="work work-single">
           <p class="work-date">{groupLabel}</p>
           <div class="content"><Content /></div>
+          <RepoFacts repo={data.repo} />
           <div class="project-links">
             {data.link && <a class="button" href={data.link} target="_blank" rel="noopener">{data.linkLabel ?? 'Ansehen'}</a>}
             {repoUrl && repoUrl !== data.link && <a class="button" href={repoUrl} target="_blank" rel="noopener">Code auf GitHub</a>}

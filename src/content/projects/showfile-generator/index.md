@@ -1,7 +1,7 @@
 ---
 title: "Showfile-Generator"
 group: "own"
-weight: 7
+weight: 11.5
 summary: "Automatisierte Showfile-Erstellung"
 tags: ["Ton", "Theater"]
 events: ["musical-natuerlich-blond"]

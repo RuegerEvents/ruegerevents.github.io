@@ -1,7 +1,7 @@
 ---
 title: "Dynacord Config"
 group: "own"
-weight: 9
+weight: 10
 summary: "Web-GUI für Dynacord-Endstufen über AES70/OCA"
 repo: "RuegerEvents/dynacord-config"
 link: "https://github.com/RuegerEvents/dynacord-config"

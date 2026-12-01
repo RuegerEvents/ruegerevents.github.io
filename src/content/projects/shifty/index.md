@@ -1,9 +1,10 @@
 ---
 title: "SHIFTY"
 group: "own"
-weight: 8
+weight: 6
 summary: "Open-Source Steuerung für Fixture-Technologie"
 logo: "logo.png"
+image: "website.webp"
 link: "https://github.com/oshifty"
 linkLabel: "Auf GitHub ansehen"
 ---

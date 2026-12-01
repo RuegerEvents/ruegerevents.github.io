@@ -1,7 +1,7 @@
 ---
 title: "the pult"
 group: "own"
-weight: 1
+weight: 3
 summary: "Licht- und Show-Control-Pult, verteilt auf beliebig viele Rechner"
 image: "../../events/heinz-horror-garten-2026/foto-7.webp"
 repo: "RuegerEvents/the-pult"

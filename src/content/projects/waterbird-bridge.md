@@ -1,7 +1,7 @@
 ---
 title: "Waterbird Bridge"
 group: "own"
-weight: 11
+weight: 13
 summary: "VISCA-over-IP-Bridge für den Waterbird-MSXL-Kameraslider"
 repo: "hrueger/waterbird-bridge"
 tags: ["Video"]

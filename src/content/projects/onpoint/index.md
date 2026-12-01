@@ -4,6 +4,7 @@ group: "own"
 weight: 4
 summary: "Follow-Spot Positionstracking"
 logo: "logo.png"
+image: "onpoint.webp"
 link: "https://github.com/hrueger/onpoint"
 linkLabel: "Auf GitHub ansehen"
 repo: "hrueger/onpoint"

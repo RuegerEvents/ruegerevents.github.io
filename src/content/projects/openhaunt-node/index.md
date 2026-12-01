@@ -1,7 +1,7 @@
 ---
 title: "OpenHaunt Node"
 group: "own"
-weight: 3
+weight: 5.5
 summary: "PoE-I/O-Node für Grusel-Mazes, Attraktionen und Escape Rooms"
 image: "../../events/heinz-horror-garten-2026/foto-6.webp"
 repo: "OpenHaunt/node"

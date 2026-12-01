@@ -1,7 +1,7 @@
 ---
 title: "StageCraft"
 group: "own"
-weight: 2
+weight: 5
 summary: "Bühnen- und Lichtplanung: Grundriss, Rigging, Patch, 3D und Pläne"
 logo: "logo.png"
 image: "plan.png"

@@ -1,7 +1,7 @@
 ---
 title: "MakePro Command Wing"
 group: "own"
-weight: 6.5
+weight: 8
 summary: "MakePro-X-Controller als zusätzlicher Playback-Wing für grandMA3"
 image: "overview.png"
 logo: "logo.png"

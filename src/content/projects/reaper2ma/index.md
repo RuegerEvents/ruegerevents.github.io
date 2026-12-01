@@ -1,7 +1,7 @@
 ---
 title: "reaper2ma"
 group: "own"
-weight: 6
+weight: 7
 summary: "grandMA3-Timecode aus Reaper-Markern erzeugen"
 repo: "hrueger/reaper2ma"
 link: "https://projects.hannesrueger.de/reaper2ma/"

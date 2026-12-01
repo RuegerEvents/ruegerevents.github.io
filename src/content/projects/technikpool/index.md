@@ -1,13 +1,14 @@
 ---
 title: "Technikpool"
 group: "own"
-weight: 5
+weight: 2
 summary: "Equipment-Verwaltung und Verleih zwischen Organisationen"
 repo: "RuegerEvents/technikpool"
 link: "https://github.com/RuegerEvents/technikpool"
 linkLabel: "Auf GitHub ansehen"
 org: "rueger-events"
 logo: "logo.png"
+image: "geraete.webp"
 tags: ["Logistik", "Verleih"]
 ---
 

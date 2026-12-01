@@ -1,7 +1,7 @@
 ---
 title: "allen-heath-sq-tools"
 group: "own"
-weight: 10
+weight: 12
 summary: "Inoffizielle Node.js-Tools für Allen & Heath SQ-Mischpulte"
 repo: "hrueger/allen-heath-sq-tools"
 tags: ["Ton"]

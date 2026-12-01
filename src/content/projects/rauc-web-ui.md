@@ -1,7 +1,7 @@
 ---
 title: "RAUC Web UI"
 group: "own"
-weight: 13
+weight: 11
 summary: "Weboberfläche für RAUC-Systemupdates auf Embedded-Geräten"
 repo: "hrueger/rauc-web-ui"
 tags: ["Embedded", "Linux"]

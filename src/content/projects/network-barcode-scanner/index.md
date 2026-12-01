@@ -1,7 +1,7 @@
 ---
 title: "Network Barcode Scanner"
 group: "own"
-weight: 12
+weight: 9
 summary: "Smartphone oder Handheld als Barcodescanner im Netzwerk"
 repo: "hrueger/network_barcode_scanner"
 link: "https://github.com/hrueger/network_barcode_scanner/releases"

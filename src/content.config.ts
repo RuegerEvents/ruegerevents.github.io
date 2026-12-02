@@ -49,6 +49,8 @@ const projects = defineCollection({
       logo: image().optional(),
       /** Screenshot or photo for the card and the page. */
       image: image().optional(),
+      /** Dark-mode variant of `image`, shown when the visitor's system is in dark mode. */
+      imageDark: image().optional(),
       /** GitHub repository as owner/name. */
       repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/).optional(),
       link: z.string().url().optional(),

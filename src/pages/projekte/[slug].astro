@@ -16,6 +16,7 @@ const { project } = Astro.props as { project: ProjectEntry };
 const { data } = project;
 const { Content } = await render(project);
 const photo = data.image ? await fitInside(data.image, 1600, 1200, 82) : undefined;
+const photoDark = photo && data.imageDark ? await fitInside(data.imageDark, 1600, 1200, 82) : undefined;
 const events = (await getEntries(data.events)).filter((e) => !e.data.draft).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const groupLabel = { own: 'Eigenentwicklung', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
 const repoUrl = data.repo ? `https://github.com/${data.repo}` : undefined;
@@ -31,7 +32,10 @@ const repoUrl = data.repo ? `https://github.com/${data.repo}` : undefined;
 
   {photo && (
     <div class="container shot">
-      <img src={photo.src} width={photo.attributes.width} height={photo.attributes.height} alt={`${data.title}: Screenshot oder Foto`} />
+      <picture>
+        {photoDark && <source srcset={photoDark.src} media="(prefers-color-scheme: dark)" />}
+        <img src={photo.src} width={photo.attributes.width} height={photo.attributes.height} alt={`${data.title}: Screenshot oder Foto`} />
+      </picture>
     </div>
   )}
 

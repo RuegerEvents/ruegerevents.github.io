@@ -5,6 +5,7 @@ weight: 1
 summary: "Feedback auf Video-Schnitte, direkt als Marker zurück in den Schnitt"
 logo: "logo.svg"
 image: "review.webp"
+imageDark: "review-dark.webp"
 repo: "PostPin-io/postpin"
 link: "https://postpin.io"
 linkLabel: "postpin.io"

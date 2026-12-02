@@ -14,11 +14,17 @@ const { data } = project;
 const href = projectHref(project);
 const external = href && !href.startsWith('/');
 const photo = !compact && data.image ? await fill(data.image, 800, 533, 80) : undefined;
+const photoDark = photo && data.imageDark ? await fill(data.imageDark, 800, 533, 80) : undefined;
 const groupLabel = { own: 'Eigenentwicklung', client: 'Kundenprojekt', contribution: 'Open-Source-Beitrag', archive: 'Archiv' }[data.group];
 ---
 <article class:list={['card', { 'is-compact': compact }]}>
   {photo ? (
-    <div class="card-media"><img src={photo.src} width="800" height="533" loading="lazy" decoding="async" alt="" /></div>
+    <div class="card-media">
+      <picture>
+        {photoDark && <source srcset={photoDark.src} media="(prefers-color-scheme: dark)" />}
+        <img src={photo.src} width="800" height="533" loading="lazy" decoding="async" alt="" />
+      </picture>
+    </div>
   ) : !compact && data.logo ? (
     <div class="card-media is-logo"><img src={data.logo.src} width={data.logo.width} height={data.logo.height} loading="lazy" alt="" /></div>
   ) : !compact ? (

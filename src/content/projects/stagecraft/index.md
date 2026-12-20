@@ -22,3 +22,5 @@ StageCraft ist ein Planungswerkzeug für Theater, Events und Touring, geschriebe
 - **Austausch:** MVR (getestet mit Vectorworks und grandMA3), DXF, DWG und gängige 3D-Formate.
 
 Jede Aktion ist ein Befehl. Was mit der Maus geht, geht auch über die Befehlspalette, die Kommandozeile, ein Skript oder eine KI über MCP.
+
+Mit [BeamCraft](/projekte/beamcraft/) lassen sich Lichtstimmungen für den geplanten Aufbau ausprobieren. In [FixtureCraft](/projekte/fixturecraft/) bearbeiten und testen wir die GDTF-Profile der Scheinwerfer.

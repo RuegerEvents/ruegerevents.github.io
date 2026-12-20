@@ -36,6 +36,9 @@ const groupLabel = { own: 'Eigenentwicklung', client: 'Kundenprojekt', contribut
   <div class="card-body">
     {showGroup && <p class="card-meta">{groupLabel}</p>}
     <h3 class="card-title">
+      {(photo || compact) && data.logo && (
+        <img class="project-icon" src={data.logo.src} width="36" height="36" loading="lazy" decoding="async" alt="" />
+      )}
       <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{data.title}{external && <span aria-hidden="true"> ↗</span>}</a>
     </h3>
     <p class="card-text">{data.summary}</p>
@@ -45,6 +48,18 @@ const groupLabel = { own: 'Eigenentwicklung', client: 'Kundenprojekt', contribut
 <style>
   .card {
     height: 100%;
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .project-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 8px;
   }
   /* Stand-in picture for projects without screenshot or logo. */
   .is-cover {
